@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo
 
+Zenodo: https://doi.org/10.5281/zenodo.24473704
+
 Consider activated random walk on Z^2 in which each active particle steps along the horizontal axis with probability h
 and along the vertical axis with probability 1 - h, in either direction with equal chance, for a fixed h in (0, 1). The
 critical density is strictly less than one for every finite sleep rate, and it tends to zero as the sleep rate tends to
