@@ -1,0 +1,640 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\Geom}{\mathrm{Geom}}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2.5em}
+
+\title[ARW with unequal axis rates]{The critical density of activated random walk with unequal axis rates on the
+square lattice}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\date{November 2026}
+\subjclass[2020]{60K35, 82C22, 60J10}
+\keywords{activated random walk, absorbing-state phase transition, critical density, internal diffusion limited
+aggregation, anisotropic random walk}
+
+\raggedbottom
+\begin{document}
+\begin{abstract}
+Consider activated random walk on $\Z^2$ in which each active particle steps along the horizontal axis with
+probability $h$ and along the vertical axis with probability $1-h$, in either direction with equal chance, for a fixed
+$h\in(0,1)$. The critical density is
+strictly less than one for every finite sleep rate, and it tends to zero as the sleep rate tends to zero. Every
+unbiased nearest-neighbour jump law on $\Z^2$ has this form, which answers a question of Rolla; for the simple walk
+($h=1/2$) both statements are due to Forien and Gaudilli\`ere, Hu, and Asselah, Forien and Gaudilli\`ere, whose proof we
+follow. Three of their estimates use the simple walk. We replace them by a comparison of excursion probabilities on
+tori, a penetration estimate for anisotropic internal diffusion limited aggregation, and a comparison of the numbers
+of topplings needed to stabilize a torus and a square of the lattice.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Activated random walk on $\Z^d$ is the following interacting particle system \cite{Rolla}. Each particle is
+either active or sleeping. An active particle performs a continuous-time random walk with jump rate one and jump law
+$p$, and, when it is alone on its site, falls asleep at rate $\lambda\in(0,\infty)$. A sleeping particle does not move,
+and it becomes active as soon as another particle is present on its site. As in \cite{Rolla} we assume that $p$ is
+supported on $\{\pm e_1,\dots,\pm e_d\}$ and that its support spans $\Z^d$; we call $p$ unbiased
+if $\sum_z z\,p(z)=0$.
+
+Start from independent Poisson numbers of active particles with mean $\rho$ at every site. By the uniqueness theorem
+for the critical density \cite[Theorem~2.13]{Rolla} there is a number $\zeta_c=\zeta_c(p,\lambda)$ such that, for every
+translation-ergodic initial law of density $\rho$, the system almost surely fixates (every site is eventually stable
+forever) when $\rho<\zeta_c$ and almost surely stays active when $\rho>\zeta_c$. Moreover $\zeta_c$ is non-decreasing
+in $\lambda$ \cite[Theorem~2.14]{Rolla}. For $d\ge3$ it is known that $\zeta_c<1$ for every $\lambda<\infty$ and that
+$\zeta_c\to0$ as $\lambda\to0$ \cite[Theorem~7.2]{Rolla}, and Rolla asks for a similar statement for unbiased walks on
+$\Z^2$ \cite[Section~7]{Rolla}.
+
+On $\Z^2$ an unbiased nearest-neighbour law with spanning support has $p(e_i)=p(-e_i)$ for $i=1,2$, and both values are
+positive. Thus it is one of the laws
+\begin{equation}\label{eq:ph}
+p_h(\pm e_1)=\tfrac h2,\qquad p_h(\pm e_2)=\tfrac{1-h}2,\qquad 0<h<1 .
+\end{equation}
+The simple walk is $p_{1/2}$. For it, Forien and Gaudilli\`ere proved that $\zeta_c\to0$ as $\lambda\to0$ in every
+dimension \cite{FG}, Hu proved on $\Z^2$ that $\zeta_c\le C/\log(1/\lambda)$ for $\lambda<1$ with an absolute constant $C$, so that $\zeta_c<1$ for
+small $\lambda$ and $\zeta_c\to0$ \cite{Hu}, and Asselah, Forien and
+Gaudilli\`ere proved that $\zeta_c<1$ for every $\lambda$, with quantitative bounds \cite{AFG}. Kaufman and Meisel
+\cite{KM} summarize that strict inequality and the small-rate limit are known for the simple symmetric walk in all
+dimensions and for all transient walks. A walk $p_h$ with $h\neq1/2$ on $\Z^2$ is recurrent and is not the simple walk.
+
+\begin{theorem}\label{thm:main}
+Fix $h\in(0,1)$. Then $\zeta_c(p_h,\lambda)<1$ for every $\lambda\in(0,\infty)$, and $\zeta_c(p_h,\lambda)\to0$ as
+$\lambda\to0$.
+\end{theorem}
+
+The proof follows \cite{FG,AFG}, and most of their argument does not depend on the jump law. The walk enters in three
+places, and each needs a new argument.
+\begin{enumerate}
+\item The estimates of Asselah, Forien and Gaudilli\`ere \cite{AFG} use a lower bound $K/\log r$, with an absolute constant $K>0$, for the probability that the simple walk on a torus,
+started at $x$, visits a point $y$ at distance at most $r$ before returning to $x$. Lemma~\ref{lem:exc} transfers this
+bound to $p_h$ through the Dirichlet principle, with a constant that depends on $h$.
+\item The passage from finite tori to $\Z^2$ in \cite{FG} rests on an estimate for internal diffusion limited
+aggregation (IDLA) that \cite{FG} derive as a weak form of Lemma~A of Jerison, Levine and Sheffield \cite{JLS}, proved
+there for the simple walk. Lemma~\ref{lem:pen} is a penetration estimate for IDLA driven by $p_h$, proved directly.
+\item The torus estimate is turned into a bound on $\zeta_c$ in \cite[Appendix~A.1]{AFG} through a bound on the fixation
+time of the continuous-time model on the torus and \cite[Theorem~4]{FG}. Section~\ref{sec:transfer} instead compares the
+number of topplings on the torus with the number needed to stabilize a square with absorbing exterior. This bypasses
+the continuous-time fixation-time step.
+\end{enumerate}
+All constants, including those implied by the notation $O(\cdot)$ and $O_h(\cdot)$, depend only on $h$ and on
+the parameters named with them; they degenerate as $h\to0$ or $h\to1$. Section
+and lemma numbers of \cite{AFG} are those of arXiv:2210.04779v2.
+
+Section~\ref{sec:prelim} recalls the site-wise construction. Section~\ref{sec:exc} proves the excursion bound.
+Section~\ref{sec:fin} states the finite-volume estimate on the torus and lists every place where the walk enters the
+argument of \cite{AFG}. Section~\ref{sec:idla} proves the penetration estimate, and Section~\ref{sec:transfer} passes
+from the torus to $\Z^2$ and proves Theorem~\ref{thm:main}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+This section fixes the construction of the model from stacks of instructions, the properties of it that we use, and
+the notation for tori.
+
+\subsection{The site-wise construction}
+We use the site-wise representation of \cite[Section~2.2]{Rolla}. Each site $x$ carries an infinite stack of independent
+instructions; each instruction is \emph{jump to $x+z$} with probability $p(z)/(1+\lambda)$ and \emph{sleep} with
+probability $\lambda/(1+\lambda)$. To topple $x$ is to use the next unused instruction of its stack: a jump instruction
+moves one particle from $x$ to $x+z$ and makes it active; a sleep instruction makes the particle at $x$ sleep if it is
+alone and has no effect otherwise. A site is unstable if it carries an active particle. A toppling of $x$ is
+\emph{legal} if $x$ is unstable and \emph{acceptable} if $x$ carries at least one particle, a sleeping particle being
+woken before the instruction is used. For a finite set $\Lambda$, a sequence of topplings of sites of $\Lambda$ stabilizes $\Lambda$ if
+it ends with no unstable site in $\Lambda$; particles that jump out of $\Lambda$ are frozen. The odometer of a sequence counts the
+topplings at each site. We use three facts from \cite[Section~2.2]{Rolla}.
+\begin{itemize}
+\item \emph{Abelian property.} All legal sequences that stabilize $\Lambda$ have the same odometer and the same final
+configuration.
+\item \emph{Least action principle.} Let $\sigma$ be acceptable and stabilizing for $\Lambda$, and let $\sigma'$ be any
+legal sequence of topplings in $\Lambda$. At every site the odometer of $\sigma'$ does not exceed that of $\sigma$.
+\item \emph{Monotonicity.} Adding particles to the initial configuration does not decrease the odometer of legal
+stabilization.
+\end{itemize}
+The same properties hold, with the same proofs, on a finite torus. We also use Rolla's sufficient condition for
+activity \cite[Theorem~2.11]{Rolla}: let $V_m=\{-m,\dots,m\}^2$ and write $X_m$ for the count of particles that jump out
+of $V_m$ when $V_m$ is stabilized by legal topplings, particles being ignored once they leave $V_m$; if the initial
+configuration is i.i.d.\ and $\limsup_m \E X_m/|V_m|>0$, then the system almost surely stays active. This holds for
+every nearest-neighbour $p$ with spanning support, in particular for $p_h$.
+
+\subsection{Tori and the restricted model}
+For an integer $n\ge1$ let $\T_n=\Z^2/n\Z^2$; when $n=2L+1$ is odd we identify $\T_n$ with $V_L$. We write $|\cdot|_\infty$ for the sup norm
+and $\mathrm{dist}(x,y)$ for the sup-norm distance on $\T_n$; for $z\in\Z^2$ and $s\ge0$ let $B(z,s)=\{x:|x-z|_\infty\le s\}$. The walk with law $p_h$ on $\T_n$ is irreducible and symmetric,
+$p_h(x,y)=p_h(y,x)$, where $p_h(x,y)=\sum_{z:\,x+z=y}p_h(z)$. For $x\neq y$ we write $T_y$ for the hitting time of $y$
+and $T_x^+$ for the return time to $x$, and we set
+\[
+\Upsilon_h(r)=\inf\Bigl\{P^{h}_x\bigl(T_y<T_x^+\bigr)\ :\ n\ge1,\ x,y\in\T_n,\ 0<\mathrm{dist}(x,y)\le r\Bigr\},
+\]
+where $P^h$ refers to the walk with law $p_h$ on $\T_n$. This is the function $\Upsilon_2$ of \cite[Section~2.6]{AFG}
+with $p_h$ in place of the simple walk; there it is written for the walk on the $d$-dimensional torus of side $n$.
+
+Fix $A\subset\T_n$. Following \cite{FG,AFG}, $P^{\lambda,A}$ denotes the law of the model in which sites outside $A$
+carry no sleep instructions (their instructions are jumps with law $p_h$), and $M_A$ denotes the number of topplings at
+sites of $A$ used in a legal stabilization of $\T_n$. Let $\psi(\mu)=-\mu\log\mu-(1-\mu)\log(1-\mu)$ for
+$\mu\in(0,1)$. A geometric variable $G$ with parameter $q$ has $\PP(G=k)=(1-q)^{k-1}q$ for $k\ge1$; we write
+$G\sim\Geom(q)$, and $\succeq$ for stochastic domination. A larger parameter gives a smaller variable, and
+$\PP(G\le m)\le mq$.
+
+\section{Excursions on tori}\label{sec:exc}
+
+\begin{lemma}\label{lem:exc}
+Let $c_h=2\min(h,1-h)$. For every $n\ge2$ and all distinct $x,y\in\T_n$,
+\[
+P^h_x\bigl(T_y<T_x^+\bigr)\ \ge\ c_h\,P^{1/2}_x\bigl(T_y<T_x^+\bigr).
+\]
+Consequently there is $K_h>0$ such that $\Upsilon_h(r)\ge K_h/\log r$ for every $r\ge2$.
+\end{lemma}
+
+\begin{proof}
+For $f:\T_n\to\mathbb R$ let
+$\cE_h(f)=\frac12\sum_{v,w}p_h(v,w)\,(f(v)-f(w))^2$. Let $u(v)=P^h_v(T_x<T_y)$, where the hitting times include time
+zero. Then $u(x)=1$, $u(y)=0$, and $u(v)=\sum_w p_h(v,w)u(w)$ for $v\notin\{x,y\}$. For any $g$ on $\T_n$ the symmetry of
+$p_h(\cdot,\cdot)$ and $\sum_w p_h(v,w)=1$ give
+\begin{equation}\label{eq:green}
+\tfrac12\sum_{v,w}p_h(v,w)(u(v)-u(w))(g(v)-g(w))=\sum_v g(v)\Bigl(u(v)-\sum_w p_h(v,w)u(w)\Bigr).
+\end{equation}
+If $g(x)=g(y)=0$ the right side vanishes, so $\cE_h(u+g)=\cE_h(u)+\cE_h(g)\ge\cE_h(u)$. Hence $u$ minimizes $\cE_h$
+among functions equal to $1$ at $x$ and $0$ at $y$; this is the Dirichlet principle \cite[Chapter~2]{LP}. Taking
+$g=u$ in \eqref{eq:green}, only $v=x$ contributes, and
+\[
+\cE_h(u)=1-\sum_w p_h(x,w)u(w)=\sum_w p_h(x,w)\,P^h_w(T_y<T_x)=P^h_x(T_y<T_x^+).
+\]
+The same holds for the simple walk. For every $v,w$ we have $p_h(v,w)=2h\,p_{1/2}(v,w)$ if
+$w-v\in\{\pm e_1\}+n\Z^2$ and $p_h(v,w)=2(1-h)\,p_{1/2}(v,w)$ otherwise (on $\T_2$ the two directions along an axis lead to
+the same site and both weights double). So $p_h(v,w)\ge c_h\,p_{1/2}(v,w)$ for all $v,w$, hence $\cE_h\ge c_h\cE_{1/2}$ for every function, and taking
+minima gives the first claim. By \cite[Lemma~2.5]{AFG} there is $K>0$ such that the simple-walk excursion probability
+is at least $K/\log r$ whenever $\mathrm{dist}(x,y)\le r$ and $r\ge2$. Take $K_h=c_hK$.
+\end{proof}
+
+
+\section{The finite-volume estimate}\label{sec:fin}
+
+This section proves the following estimate. Here $\PP_\rho$ is the law of the model on $\T_n$ started from independent
+Poisson numbers of active particles with mean $\rho$, and $M_{\rm tor}\in\N\cup\{\infty\}$ is the number of topplings
+in a legal stabilization of $\T_n$ (infinite if there is none).
+
+\begin{proposition}\label{prop:torus}
+Fix $h\in(0,1)$.
+\begin{enumerate}
+\item[(a)] Let $\mu\in(0,1)$. Some $\lambda_1=\lambda_1(h,\mu)>0$ has the property that, whenever
+$\lambda\in(0,\lambda_1)$ and $\rho>\mu$, there are $a,b>0$ with
+\begin{equation}\label{eq:torus}
+\PP_\rho\bigl(M_{\rm tor}\le e^{an^2}\bigr)\le e^{-bn^2}
+\end{equation}
+for all large $n$.
+\item[(b)] There is $\lambda_0=\lambda_0(h)$ such that the following holds. For each $\lambda\ge\lambda_0$ there is
+$\mu<1$ such that, whenever $\rho>\mu$, \eqref{eq:torus} holds for all large $n$ with suitable $a,b>0$.
+\end{enumerate}
+\end{proposition}
+
+The proof has two parts. Lemma~\ref{lem:count} reduces \eqref{eq:torus} to an estimate for a prescribed final set;
+this is the counting argument of \cite[Appendix~A.1]{AFG}, up to its last step. Proposition~\ref{prop:afg} gives that
+estimate by the argument of \cite[Sections~2--3, 6--7]{AFG} with $p_h$ in place of the simple walk.
+
+\begin{lemma}\label{lem:count}
+Let $\lambda>0$ and $\mu\in(0,1)$, and suppose there are $a>0$ and $b>\psi(\mu)$ such that, for all large $n$ and every
+$A\subset\T_n$ with $|A|=\lceil\mu n^2\rceil$,
+\begin{equation}\label{eq:MA}
+P^{\lambda,A}\bigl(M_A\le e^{an^2}\bigm|\eta_0=\mathbf 1_A\bigr)\le e^{-bn^2}.
+\end{equation}
+Then for every $\rho>\mu$ there are $a',b'>0$ such that \eqref{eq:torus} holds with $a',b'$ for all large $n$.
+\end{lemma}
+
+\begin{proof}
+Fix an initial configuration $\eta$ with $|\eta|=\lceil\mu n^2\rceil$ particles, and let $A_{\rm fin}$ be the set of
+sites occupied at the end of a legal stabilization, when there is one. On $\{M_{\rm tor}<\infty\}$ the set $A_{\rm fin}$
+has $|\eta|$ elements. By \cite[Lemma~5]{FG}, for every $A$ and $t$,
+\[
+\PP\bigl(M_{\rm tor}\le t,\ A_{\rm fin}=A\bigm|\eta_0=\eta\bigr)\le P^{\lambda,A}\bigl(M_A\le t\bigm|\eta_0=\eta\bigr).
+\]
+Its proof is a coupling that removes the sleep instructions off $A$: on the event that the particles settle on $A$,
+the sleeps used off $A$ are all eventually undone by later arrivals, and inserting geometric numbers of sleep
+instructions into the stacks of $P^{\lambda,A}$ recovers the original stacks. The jump law plays no role. Next, by
+\cite[Lemma~6]{FG}, if $|\eta|=|A|$ then
+\[
+P^{\lambda,A}\bigl(M_A\le t\bigm|\eta_0=\eta\bigr)\le P^{\lambda,A}\bigl(M_A\le t\bigm|\eta_0=\mathbf 1_A\bigr).
+\]
+Its proof routes the particles: under $P^{\lambda,A}$ one topples, in any order, sites off $A$ that carry a particle
+and sites of $A$ that carry at least two particles, until every site of $A$ carries exactly one particle. Sleep
+instructions at multiply occupied sites have no effect, so each moving particle performs a walk with law $p_h$. Since
+this walk is irreducible on $\T_n$ and some site of $A$ is vacant as long as some particle is unsettled, the routing
+ends almost surely. It uses only legal topplings, and by the strong Markov property the unused instructions are again
+independent with their original law \cite[Lemma~6]{FG}. So $M_A$ started from $\eta$ dominates $M_A$ started from
+$\mathbf 1_A$. Summing over the at most $\binom{n^2}{\lceil\mu n^2\rceil}=O(e^{\psi(\mu)n^2})$ sets $A$ and using
+\eqref{eq:MA},
+\[
+\sup_{|\eta|=\lceil\mu n^2\rceil}\PP\bigl(M_{\rm tor}\le e^{an^2}\bigm|\eta_0=\eta\bigr)=O\bigl(e^{-(b-\psi(\mu))n^2}\bigr).
+\]
+By monotonicity the same bound holds for every $\eta$ with $|\eta|\ge\lceil\mu n^2\rceil$. Under $\PP_\rho$ the total
+number of particles is Poisson with mean $\rho n^2$, and its probability of being below $\mu n^2$ is at most
+$e^{-c(\rho,\mu)n^2}$ for some $c(\rho,\mu)>0$, since $\rho>\mu$. The initial configuration is independent of the
+stacks, so \eqref{eq:torus} holds with $a'=a$ and any $b'<\min(b-\psi(\mu),c(\rho,\mu))$.
+\end{proof}
+
+We now recall the objects of \cite{AFG} that produce \eqref{eq:MA}, and we list every place where the walk enters.
+Fix $A\subset\T_n$ and start from $\mathbf 1_A$ under $P^{\lambda,A}$. A $(v,D)$-dormitory hierarchy on $A$
+\cite[Section~2.3]{AFG} is a decreasing sequence $A\supset A_0\supset\dots\supset A_J$ with partitions $\cC_j$ of $A_j$
+into clusters, each cluster at level $j$ having at least $2^{\lfloor j/2\rfloor}v$ sites, each new cluster at level
+$j+1$ being the union of two clusters of level $j$ and having diameter at most $D_j$, and $\cC_J$ consisting of one
+set. Each cluster $C$ has a distinguished vertex. The toppling strategy of \cite{AFG} proceeds in steps that keep one
+particle at each site of $A$. At a step an active site $x\in A$ is chosen; with probability $\lambda/(1+\lambda)$ its
+particle falls asleep, and otherwise it makes an \emph{$x$-loop}: it walks until it returns to $x$, where it is left
+active. Each loop receives an independent colour $j$ with $\PP(j)=2^{-j-1}$, and a sleeping particle met along the loop
+is woken only if its site lies in a set determined by $x$, the colour and the hierarchy. For $C\in\cC_j$, write $\cL(C,j)$
+for the count of loops of colour $j$ made by the distinguished vertex of $C$ during the stabilization of $C$, and write $\cH(C)$ for the
+total count of sleeps and loops in that stabilization. The induction hypothesis $\mathcal P(j)$ of \cite{AFG} states
+that $1+\cL(C,j)\succeq\Geom(e^{-\alpha_j|C|})$ for every $C\in\cC_j$.
+
+\begin{proposition}\label{prop:afg}
+With $p_h$ in place of the simple walk and $\Upsilon_h$ in place of $\Upsilon_2$, the following statements of
+\cite{AFG} hold as stated there.
+\begin{enumerate}
+\item[(i)] The hierarchy lemmas \cite[Lemmas~3.2 and~3.3]{AFG}: for $D_0\ge1$ and $D_j=6^jD_0$, every $A$ with
+$|A|\ge288n^2/D_0^2$ carries a $(1,D)$-hierarchy with singleton clusters at level $0$ and $|A_J|\ge|A|-144n^2/D_0^2$;
+for $r\ge1$, $D_j=6^j\cdot96r^3$ and $n$ large, every $A$ with $|A|\ge n^2/2$ carries an $(r^2,D)$-hierarchy whose
+level-$0$ clusters are $8r$-connected and satisfy $|C\cap B(x,4r)|\ge r^2$ for $x\in C$, with $|A_J|\ge|A|-n^2/2$.
+\item[(ii)] The induction lemma \cite[Lemma~3.1]{AFG}: if $(\alpha_j)$ are positive and, for every $j\ge0$,
+\begin{equation}\label{eq:induction}
+\frac{4v(1+\lambda)2^{3j/2}}{(1-e^{-\alpha_jv})\,\Upsilon_h(D_j)}\le\exp\bigl((\alpha_j-\alpha_{j+1})2^{j/2}v\bigr),
+\end{equation}
+then $\mathcal P(0)$ implies $\mathcal P(j)$ for every $j\le J$.
+\item[(iii)] The initialization at large sleep rate \cite[Lemma~3.4]{AFG}, with the constant $K$ of \cite{AFG} replaced
+by $K_h$: for all $\lambda$ above a suitable $\lambda_0$, with
+$r=\lceil8\sqrt\lambda\,\log\lambda/\sqrt{K_h}\rceil$ and $\alpha_0=K_h/(\lambda\log\lambda)$, every level-$0$ cluster as
+in the second part of (i) admits a toppling procedure under which $\mathcal P(0)$ holds.
+\item[(iv)] The comparison \cite[proof of Lemma~2.2, Appendix~A.1]{AFG}: if $\cH(A_J)\succeq\Geom(e^{-\kappa n^2})$
+with $\kappa>\psi(\mu)$, then \eqref{eq:MA} holds for every $b\in(\psi(\mu),\kappa)$ and $a\in(0,\kappa-b)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (i) is pure geometry of $A$ and is unchanged. For (ii)--(iv) we go through the places where the walk enters the
+proofs in \cite{AFG}; there are four, and everything else in those proofs (the colours, the counts of sleeps and loops
+in \cite[Lemmas~2.3 and~2.4]{AFG}, the bound for sums of Bernoulli variables \cite[Lemma~6.3]{AFG}, and the
+arithmetic) uses only the probabilities $\lambda/(1+\lambda)$, $1/(1+\lambda)$ and $2^{-j-1}$, cluster sizes and
+connectivity.
+\begin{itemize}
+\item \emph{The law of a loop} \cite[Sections~2.5--2.8 and Appendix~A.1]{AFG}. In the coupling with the site-wise
+model under $P^{\lambda,A}$, a loop from $x$ is produced by toppling the site of the moving particle with fresh
+instructions until it returns to $x$. A sleep instruction off $A$ does not exist, and a sleep instruction at a site of
+$A$ other than $x$ has no effect, because that site already holds its own particle. So the loop is an excursion of the
+walk with law $p_h$ from $x$ to $x$, and successive loops from $x$ are independent with this law. The coupling keeps
+every site that is active in the loop model active in the site-wise model, so the strategy is a legal sequence there and
+$M_A\succeq\cH(A_J)$; none of this uses the jump law. Part (iv) then follows from $\PP(G\le m)\le mq$ for
+$G\sim\Geom(q)$.
+\item \emph{The inductive step} \cite[Section~7.10]{AFG}. The only spatial input is that $s$ fresh loops from a
+distinguished vertex all miss some site of a cluster $C'$ with probability at most $|C'|(1-\Upsilon(D_j))^s$: a union
+bound over $C'$ and independence of the loops. The conditioning in \cite[Sections~7.7--7.9]{AFG} reveals only the number
+of these loops, whose colours are reserved for waking $C'$. With $p_h$-excursions and $\Upsilon_h$ the bound is the same,
+and this gives (ii) under \eqref{eq:induction}.
+\item \emph{The metastability lemma} \cite[Lemma~6.2]{AFG}. Its proof uses that a loop from an active site hits each
+sleeping site of the cluster within distance $16r$ with probability at least $\Upsilon(16r)$, and it needs the condition
+$\lambda(e^\alpha-1)\le\Upsilon(16r)\bigl(1-e^{\alpha(1-(1-\beta)v)}\bigr)$. These hit indicators have different
+parameters, as they do for the simple walk; thinning each to the common lower bound $\Upsilon_h(16r)$ gives the
+Bernoulli variables to which \cite[Lemma~6.3]{AFG} applies. In \cite[Section~6.3]{AFG} the lemma is used with
+$\alpha=3\alpha_0/2$, $\beta=5/6$ and $v=r^2$. Then $\lambda(e^\alpha-1)=(3/2+o(1))K_h/\log\lambda$. On the other side,
+$\log(16r)=\frac12\log\lambda+O_h(\log\log\lambda)$, so Lemma~\ref{lem:exc} gives
+$\Upsilon_h(16r)\ge(2-o(1))K_h/\log\lambda$, while $\alpha r^2/6=\alpha_0r^2/4\ge16\log\lambda$ because
+$\alpha_0r^2\ge64\log\lambda$. The condition therefore holds for large $\lambda$.
+\item \emph{The wake-up step} \cite[Section~6.3]{AFG}. Given that the next step is a loop, it wakes the distinguished
+sleeping particle with probability at least $\Upsilon(8r|C|)$; with $\Upsilon_h$ the same bound holds. The rest of
+\cite[Section~6.3]{AFG} combines these bounds with $K$ replaced by $K_h$. Its final estimate uses
+$e^{-\alpha_0r^2/16}\le\lambda^{-4}$, which holds because $\alpha_0r^2\ge64\log\lambda$. This gives (iii).
+\end{itemize}
+Lemma~2.5 of \cite{AFG} enters only through these lower bounds, and Lemma~\ref{lem:exc} replaces it.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:torus}]
+By Lemma~\ref{lem:count} it is enough to establish \eqref{eq:MA} with some $a>0$ and $b>\psi(\mu)$, and by
+Proposition~\ref{prop:afg}(iv) it is enough to show $\cH(A_J)\succeq\Geom(e^{-\kappa n^2})$ for some $\kappa>\psi(\mu)$,
+for every $A$ with $|A|=\lceil\mu n^2\rceil$ and all large $n$. In both regimes we use $\cH(A_J)\ge1+\cL(A_J,J)$ (the
+distinguished vertex of the last cluster sleeps at least once) and $\mathcal P(J)$.
+
+(a) Fix $\mu\in(0,1)$ and choose $D_0\ge2$ with $288/D_0^2<\mu$. Use the first hierarchy of
+Proposition~\ref{prop:afg}(i), with $v=1$ and $D_j=6^jD_0$. Then $|A_J|\ge\mu n^2-144n^2/D_0^2\ge\mu n^2/2$. Let
+$\omega=\log\bigl((1+2\lambda)/(2\lambda)\bigr)$ and $\alpha_j=\omega(1+2^{-j/4})/2$, so that $\alpha_0=\omega$ and $\alpha_j\ge\omega/2$.
+At a singleton cluster $\{x\}$ each step is a sleep with probability $\lambda/(1+\lambda)$ and a loop of colour $0$ with
+probability $1/(2(1+\lambda))$; the stabilization of $\{x\}$ ends at its first sleep. Hence $1+\cL(\{x\},0)$ is
+geometric with parameter $2\lambda/(1+2\lambda)=e^{-\omega}$, which is $\mathcal P(0)$. For \eqref{eq:induction}, take
+$\lambda$ so small that $\omega\ge2\log2$; then $1-e^{-\alpha_j}\ge1/2$, and Lemma~\ref{lem:exc} with
+$\log(6^jD_0)\le(j+1)\log(6D_0)$ gives, for $\lambda\le1$,
+\[
+\log\frac{4(1+\lambda)2^{3j/2}}{(1-e^{-\alpha_j})\Upsilon_h(D_j)}\le C_{h,\mu}(1+j).
+\]
+The logarithm of the right side of \eqref{eq:induction} is $(\alpha_j-\alpha_{j+1})2^{j/2}=\frac\omega2(1-2^{-1/4})2^{j/4}$.
+Since $(1+j)2^{-j/4}$ is bounded and $\omega\to\infty$ as $\lambda\to0$, \eqref{eq:induction} holds for all $j$ once
+$\lambda$ is small. Then $\mathcal P(J)$ gives $\cH(A_J)\succeq\Geom(e^{-\alpha_J|A_J|})\succeq\Geom(e^{-\kappa n^2})$ with
+$\kappa=\omega\mu/4$, and $\kappa>\psi(\mu)$ for small $\lambda$.
+
+(b) Let $\lambda_0$ be as in Proposition~\ref{prop:afg}(iii), increased if necessary, and take $r$, $\alpha_0$ from
+there, $v=r^2$, $D_j=6^j\cdot96r^3$ and $\alpha_j=\alpha_0(1+2^{-j/4})/2$. Since
+$r^2\ge64\lambda(\log\lambda)^2/K_h$, we have $\alpha_0r^2\ge64\log\lambda$, so $\alpha_jv\ge32\log\lambda$ and
+$1-e^{-\alpha_jv}\ge1/2$. Using $\log r=\frac12\log\lambda+O_h(\log\log\lambda)$,
+$\log(1+\lambda)=\log\lambda+o(1)$ and $-\log\Upsilon_h(D_j)\le\log\log(96r^36^j)-\log K_h$, the logarithm of the left
+side of \eqref{eq:induction}, divided by $2^{j/4}$, is at most $2\log\lambda+O_h(\log\log\lambda)$ uniformly in $j$. The
+logarithm of the right side, divided by $2^{j/4}$, is $\frac12(1-2^{-1/4})\alpha_0r^2\ge32(1-2^{-1/4})\log\lambda$,
+and $32(1-2^{-1/4})>5$. So \eqref{eq:induction} holds for large $\lambda$. Now fix such a $\lambda$ and take $\mu\in(1/2,1)$
+so close to $1$ that $\kappa=(\mu-\frac12)\alpha_0/2>\psi(\mu)$; this is possible because $\psi(\mu)\to0$ as $\mu\to1$.
+The second hierarchy of Proposition~\ref{prop:afg}(i) gives $|A_J|\ge(\mu-\frac12)n^2$, part (iii) gives $\mathcal P(0)$,
+and $\mathcal P(J)$ gives $\cH(A_J)\succeq\Geom(e^{-\alpha_J|A_J|})\succeq\Geom(e^{-\kappa n^2})$.
+\end{proof}
+
+\section{A penetration estimate for anisotropic internal DLA}\label{sec:idla}
+
+Let $S$ denote the walk on $\Z^2$ with law $p_h$, and $P_x$ its law started at $x$.
+
+\begin{lemma}\label{lem:local}
+There is $C_h<\infty$ such that $\sup_{x,y}P_x(S_t=y)\le C_h/(t+1)$ for every $t\ge0$.
+\end{lemma}
+
+\begin{proof}
+Write $k$ for the count of horizontal steps among the first $t$, a binomial variable with parameters $t$ and $h$. Given $k$,
+the two coordinates of $S_t-x$ are independent sums of $k$ and $t-k$ fair signs, and the largest point probability of
+such a sum of $m$ signs is at most $C/\sqrt{m+1}$. On the event $\{k\ge ht/2,\ t-k\ge(1-h)t/2\}$ this gives
+$P_x(S_t=y\mid k)\le C'_h/(t+1)$, and by Hoeffding's inequality the complement has probability at most
+$e^{-h^2t/2}+e^{-(1-h)^2t/2}$, which is at most $C''_h/(t+1)$.
+\end{proof}
+
+IDLA with law $p_h$ is the following procedure. A finite configuration of particles on $\Z^2$ is given; a site with at
+least two particles is toppled by moving one of its particles one step according to the next instruction of the site's
+stack, the instructions being independent with law $p_h$. The procedure stops when every site carries at most one
+particle. The proof of the abelian property in \cite[Section~2.2]{Rolla} applies verbatim, with \emph{unstable}
+meaning \emph{carrying at least two particles}: the final configuration does not depend on the order of the topplings.
+In particular a site $z$ is occupied at the end if and only if some particle reaches $z$ in one (equivalently every)
+order. When the procedure is run one particle at a time, the moving particle, which we call an explorer, uses fresh
+instructions and so performs a walk with law $p_h$, independent of the past, until it reaches a vacant site, where it
+settles. We call $|x-z|_\infty$ the level of $x$.
+
+\begin{lemma}\label{lem:pen}
+There are $\varepsilon_0=\varepsilon_0(h)>0$, $c=c(h)>0$ and $R_0=R_0(h)$ such that the following holds for every
+integer $R\ge R_0$ and every $z\in\Z^2$. Consider IDLA with law $p_h$ from a finite configuration in which no site of
+level less than $R$ carries a particle and the number of particles in excess of one per site is at most
+$\varepsilon_0R^2$. Then $z$ is occupied at the end with probability at most $e^{-cR}$.
+\end{lemma}
+
+\begin{proof}
+Choose $\theta=\theta(h)\ge4$ with $9/100+100C_h/\theta^2\le1/4$, where $C_h$ is the constant of
+Lemma~\ref{lem:local}. Then choose $\varepsilon_0$ with $\theta\sqrt{\varepsilon_0}/(1-2^{-1/2})<1/4$. Let
+$N_0=\lfloor\varepsilon_0R^2\rfloor$, $N_{j+1}=\lfloor N_j/2\rfloor$, and let $j_*$ be the first index with
+$N_{j_*}\le R/4$; then $j_*=O(\log R)$. Let $w_j=\lceil\theta\sqrt{N_j}\rceil$, $s_0=R$ and $s_{j+1}=s_j-w_j$.
+
+We run the procedure in stages, using the abelian property. At the start of stage $j<j_*$ there are no particles at
+levels below $s_j$, and the particles in excess, the explorers, number at most $N_j$; for $j=0$ this is the hypothesis.
+In stage $j$ the explorers move one at a time. An explorer moves until it settles, or until it reaches level
+$s_j-w_j$; there it settles if the site is vacant and is otherwise left in place, untoppled, as an explorer of the next
+stage. During the stage at most $N_j$ sites of the open shell $\{s_j-w_j<\text{level}<s_j\}$ become occupied, since each
+explorer settles at most once.
+
+Consider an explorer that reaches level $s_j-w_j$. Since jumps change the level by at most one, it first reaches the
+middle level $s_j-\lfloor w_j/2\rfloor$, at some site $y$. Look at its prospective path for the next
+$t=\lfloor w_j^2/100\rfloor$ steps, a walk with law $p_h$ from $y$ that is independent of everything revealed so far.
+The process $|S_i-S_0|_2^2$ is a non-negative submartingale with $\E|S_t-S_0|_2^2=t$, so by Doob's maximal inequality the
+path moves to sup-distance at least $w_j/3$ from $y$ before time $t$ with probability at most $9t/w_j^2\le9/100$. By
+Lemma~\ref{lem:local} its position at time $t$ is one of the at most $N_j$ occupied shell sites with probability at
+most $C_hN_j/(t+1)\le100C_hN_j/w_j^2\le100C_h/\theta^2$. If neither event occurs, the path stays inside the open shell
+up to time $t$ (because $\lfloor w_j/2\rfloor>w_j/3$ and $\lfloor w_j/2\rfloor+w_j/3<w_j$ for $w_j\ge4$), and its
+position at time $t$ is vacant, so the explorer settles inside the shell, at that site or earlier. Hence, given
+everything revealed before it moves, each explorer reaches level $s_j-w_j$ with probability at most $1/4$. By successive
+conditioning, the number of explorers left after stage $j$ is stochastically dominated by $\Bin(N_j,1/4)$, which
+exceeds $N_{j+1}$ with probability at most $e^{-c_1N_j}\le e^{-c_1R/4}$ for an absolute $c_1>0$ and $R$ large. After
+stage $j$ there are no particles at levels below $s_{j+1}$.
+
+The widths add up to $\sum_{j<j_*}w_j\le\theta\sqrt{\varepsilon_0}\,R\sum_j2^{-j/2}+j_*<R/4+O(\log R)$, so
+$s_{j_*}\ge R/2$ for $R$ large. Thus, outside an event of probability $O(\log R)e^{-c_1R/4}$, at most $R/4$ explorers
+remain and no site of level below $R/2$ is occupied. From then on let them move one at a time. If the smallest level of an
+occupied site is $\underline s$, an explorer that would go below level $\underline s$ first steps onto a vacant site of level $\underline s-1$ and
+settles there; so each explorer lowers the smallest occupied level by at most one. At most $R/4$ explorers leave the
+smallest occupied level at least $R/4>0$, and $z$ is not occupied. Adjusting $c$ and $R_0$ gives the claim.
+\end{proof}
+
+\section{From the torus to the lattice}\label{sec:transfer}
+
+In this section the sleep rate $\lambda\in(0,\infty)$ does not vary, and $\PP_\rho$ is as in Section~\ref{sec:fin}, with the
+torus $\T_n$, $n=2L+1$, identified with $V_L$. Let $\partial V_L=\{x:|x|_\infty=L\}$.
+
+\begin{proposition}\label{prop:acc}
+Let $\rho<\zeta_c(p_h,\lambda)$ and $\delta>0$. For all large odd $n$, with $\PP_\rho$-probability at least
+$e^{-\delta n^2}$ some acceptable toppling sequence stabilizes $\T_n$ without ever toppling a site of
+$\partial V_L$.
+\end{proposition}
+
+\begin{proof}
+Fix $\gamma\in(0,1/10)$, to be chosen small, and $\ell=\lfloor\gamma n\rfloor$. Let $Q_k=V_{L-(k-1)\ell}$ for
+$k=1,2,3,4$, and let $\partial^+Q_k=\{x:|x|_\infty=L-(k-1)\ell+1\}$ be its exterior boundary. We build the sequence in four
+steps; each step uses fresh instructions, so each success probability below holds conditionally on the past.
+
+\emph{Step 1.} Require that initially no particle lies in $V_L\setminus Q_3$. Since $|V_L\setminus Q_3|\le8\gamma n^2$,
+this has probability at least $e^{-8\rho\gamma n^2}$, and it is independent of the particles in $Q_3$ and of the stacks.
+Stabilize $Q_3$ by legal topplings, leaving every particle that jumps out of $Q_3$ on $\partial^+Q_3$, untoppled. The
+number $X$ of these escapes is the quantity $X_{L-2\ell}$ of \cite[Theorem~2.11]{Rolla}, since the initial configuration
+in $Q_3$ is i.i.d.\ Poisson and no site outside $Q_3$ is toppled. As $\rho<\zeta_c$, the system on $\Z^2$ fixates almost
+surely by \cite[Theorem~2.13]{Rolla}, so the condition of \cite[Theorem~2.11]{Rolla} fails, and $\E X_m=o(m^2)$. Fix
+$\varepsilon>0$. By Markov's inequality, $X\le\varepsilon n^2$ with probability at least $1/2$ for large $n$. At the end
+of this step every site of $Q_3$ carries at most one particle, which sleeps.
+
+\emph{Step 2.} Move the escaped particles one at a time to $\partial^+Q_2$, avoiding $Q_4$, by acceptable topplings of
+the site of the moving particle. A sleep instruction either has no effect or puts the particle to sleep, and the next
+acceptable toppling wakes it, so the moving particle performs a walk with law $p_h$. When it passes a site of
+$Q_3\setminus Q_4$ holding a sleeping particle, one of the two moves on and the other stays active; the counts are
+unchanged. Stop the particle when it first reaches level $L-\ell+1$. If it starts on the face $\{x_1=L-2\ell+1\}$
+(the other faces are symmetric), its first coordinate is a lazy symmetric walk, because $p_h(e_1)=p_h(-e_1)$; by the
+gambler's ruin it reaches $L-\ell+1$ before $L-3\ell$ with probability $(\ell+1)/(2\ell+1)\ge1/2$. On this event the
+particle stays outside $Q_4$, since its sup norm is at least its first coordinate, and it reaches level $L-\ell+1$, perhaps
+across another face, no later than its first coordinate does. All $X\le\varepsilon n^2$ particles succeed with
+probability at least $2^{-\varepsilon n^2}$. No particle has come near $\partial V_L$.
+
+\emph{Step 3.} Now topple only sites carrying at least two particles, one particle per toppling, until every site
+carries at most one particle. Sleep instructions at such sites have no effect, so this is IDLA with law $p_h$ until the
+first time a particle reaches the forbidden set $F=\partial^+Q_3\cup\partial V_L$. We require that no particle reaches
+$F$. Before that time no particle can reach a site of $Q_3$, because a nearest-neighbour path from outside $Q_3$ enters
+$Q_3$ through $\partial^+Q_3$; no particle wraps around the torus either. Hence, up to the first forbidden hit, the
+procedure coincides with IDLA on $\Z^2$ run from the particles on $\partial^+Q_2$ alone, the residents of $Q_3$ being
+deleted. Every site of $F$ is vacant before the first forbidden hit, so if some particle reaches $f\in F$, then $f$ is
+occupied at the end of this IDLA on $\Z^2$. Each $f\in F$ is at sup-distance at least $\ell-1$ from $\partial^+Q_2$. Apply
+Lemma~\ref{lem:pen} with $z=f$ and $R=\lfloor\ell/2\rfloor$; its hypothesis holds if $\varepsilon\le\varepsilon_0\gamma^2/9$
+and $n$ is large, since the number of excess particles is at most $X\le\varepsilon n^2\le\varepsilon_0R^2$. A union bound
+over the $O(n)$ sites of $F$ shows that no particle reaches $F$ with probability at least $1/2$ for large $n$.
+
+\emph{Step 4.} Every site now carries at most one particle. The particles in $Q_4$ were never touched and sleep. The
+active particles lie outside $Q_4$ and inside $V_L\setminus\partial V_L$. Topple each of their sites once more and
+require the instruction to be a sleep. There are at most $|V_L\setminus Q_4|\le12\gamma n^2$ such sites, so this has
+probability at least $(\lambda/(1+\lambda))^{12\gamma n^2}$.
+
+The resulting sequence is acceptable, it stabilizes $\T_n$, and it never topples a site of $\partial V_L$. Its
+probability is at least
+\[
+\tfrac14\exp\Bigl(-\bigl(8\rho\gamma+12\gamma\log(1+\lambda^{-1})+\varepsilon\log2\bigr)n^2\Bigr).
+\]
+Choosing first $\gamma$ and then $\varepsilon$ small makes this at least $e^{-\delta n^2}$ for large $n$.
+\end{proof}
+
+Let $M_{\rm sq}$ be the number of topplings in a legal stabilization of $V_L$ as a subset of $\Z^2$, with the same
+initial particles and the same stacks, particles being frozen once they leave $V_L$.
+
+\begin{lemma}\label{lem:sq}
+$\E_\rho M_{\rm sq}\le2(1+\lambda)\rho n^4$.
+\end{lemma}
+
+\begin{proof}
+Write $M_{\rm sq}=J+S$, where $J$ and $S$ count the jump and sleep instructions used. Fix a legal order in which the
+next site to topple depends only on the past. Each instruction used is fresh and is a jump with conditional probability
+$1/(1+\lambda)$, so summing over the first $N$ instructions used and letting $N\to\infty$ gives
+$\E M_{\rm sq}=(1+\lambda)\E J$. To bound $\E J$, compare with the particle-wise construction, in which each particle
+carries its own stack of instructions and a legal toppling of $x$ uses the next instruction of a particle at $x$ chosen
+by a rule that depends only on the past. Revealing one fresh instruction at a time, the sequence of configurations has
+the same law in both constructions when the same rule chooses the sites. By the abelian property $M_{\rm sq}$ does not
+depend on the order, so $M_{\rm sq}$ and $J$ have the same laws as in the particle-wise construction. There, the jumps of
+a particle started at $x$ follow its own walk with law $p_h$, and it is frozen when that walk leaves $V_L$; so it makes
+at most $\tau$ jumps, the exit time of its walk from $V_L$. Since $|S_t-x|_2^2-t$ is a martingale and
+$|S_{\tau\wedge t}-x|_2^2\le2n^2$, optional stopping gives $E_x[\tau\wedge t]\le2n^2$, hence $E_x\tau\le2n^2$. The
+initial counts are independent of the stacks, so $\E J\le\sum_{x\in V_L}\rho\,E_x\tau\le2\rho n^4$.
+\end{proof}
+
+\begin{proposition}\label{prop:transfer}
+Fix $\lambda$ and $\mu\in(0,1)$. If for every $\rho>\mu$ there are $a,b>0$ such that \eqref{eq:torus} holds for all
+large $n$, then $\zeta_c(p_h,\lambda)\le\mu$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\zeta_c>\mu$ and take $\rho\in(\mu,\zeta_c)$, with $a,b$ from \eqref{eq:torus}. Pick $\delta\in(0,\min(a,b))$, and write
+$\mathcal G$ for the event of Proposition~\ref{prop:acc}. On $\mathcal G$, by the least action principle on $\T_n$, every legal sequence of
+topplings has odometer at most that of the acceptable stabilizing sequence; so legal stabilization of $\T_n$ terminates,
+and it never topples a site of $\partial V_L$. A particle can leave $V_L$, or wrap around the torus, only by a jump from a
+site of $\partial V_L$, so in this legal stabilization no particle leaves $V_L$. Replaying the same sequence in $V_L$
+viewed as a subset of $\Z^2$, with the same stacks, gives the same configurations, so it is a legal sequence that
+stabilizes $V_L$, and by the abelian property $M_{\rm tor}=M_{\rm sq}$ on $\mathcal G$. Therefore, by Proposition~\ref{prop:acc},
+Lemma~\ref{lem:sq} and Markov's inequality,
+\[
+\PP_\rho\bigl(M_{\rm tor}\le e^{an^2}\bigr)\ge\PP_\rho(\mathcal G)-\PP_\rho\bigl(M_{\rm sq}>e^{an^2}\bigr)
+\ge e^{-\delta n^2}-2(1+\lambda)\rho n^4e^{-an^2}
+\]
+for all large odd $n$. Since $\delta<a$ and $\delta<b$, this contradicts \eqref{eq:torus}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $h\in(0,1)$. For every $\mu\in(0,1)$, Propositions~\ref{prop:torus}(a) and~\ref{prop:transfer} give
+$\zeta_c(p_h,\lambda)\le\mu$ for every $\lambda<\lambda_1(h,\mu)$; hence $\zeta_c(p_h,\lambda)\to0$ as $\lambda\to0$.
+For $\lambda\ge\lambda_0(h)$, Propositions~\ref{prop:torus}(b) and~\ref{prop:transfer} give $\zeta_c(p_h,\lambda)\le\mu<1$.
+For $\lambda<\lambda_0$, monotonicity in $\lambda$ \cite[Theorem~2.14]{Rolla} gives
+$\zeta_c(p_h,\lambda)\le\zeta_c(p_h,\lambda_0)<1$.
+\end{proof}
+
+\begin{remark}
+The argument shows only an upper bound on $\zeta_c$ and says nothing about the behaviour at $\rho=\zeta_c$. The constants
+degenerate as $h\to0$ or $h\to1$: the factor $c_h$ of Lemma~\ref{lem:exc} vanishes, and so does the comparison it
+rests on, since for $h=0$ two sites in different columns cannot be joined by an excursion.
+\end{remark}
+
+\section*{Acknowledgments and funding}
+
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent
+memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results,
+coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain
+paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the Brain framework
+repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European
+Union's Horizon Europe research and innovation programme (grant agreement No.\ 101041711), by the Simons Foundation
+(as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning), by Heights Labs, by
+Convex Nexus Capital, and by the Israel Science Foundation (grants 2258/19 and 4101/25).
+
+\section*{Code availability}
+
+The Python script \texttt{checks/torus\_check.py} in the paper's repository solves, in exact rational arithmetic, the
+Dirichlet problems of Lemma~\ref{lem:exc} on the tori of side $3$ and $4$ for $h\in\{1/5,1/50,4/5\}$ and checks that
+the ratio of excursion probabilities is at least $2\min(h,1-h)$ at every target.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper is part of a broader research project on proving open problems with AI systems. The argument was found by an
+OpenAI Codex agent and checked by Anthropic Claude agents, which also wrote the computer check and drafted the text.
+The question is due to Rolla \cite{Rolla}, and the proof adapts the arguments of Forien and Gaudilli\`ere \cite{FG} and
+of Asselah, Forien and Gaudilli\`ere \cite{AFG}. The author directed the work and is responsible for the content of the
+paper and for decisions concerning its dissemination.
+
+\appendix
+\section{Notation}\label{app:notation}
+
+\begin{center}
+\small
+\begin{tabular}{p{3.4cm}p{7.4cm}p{3.2cm}}
+\toprule
+Symbol & Meaning & First appears\\
+\midrule
+$d$, $e_1,\dots,e_d$ & dimension, unit vectors & Section~\ref{sec:intro}\\
+$\lambda$, $\lambda_0$, $\lambda_1$, $\rho$ & sleep rate, thresholds for it, initial Poisson density & Section~\ref{sec:intro}\\
+$p$, $p_h$, $h$ & jump law, the unbiased law on $\Z^2$, its horizontal weight & Section~\ref{sec:intro}\\
+$\zeta_c$ & critical density & Section~\ref{sec:intro}\\
+$K$, $K_h$, $c_h$, $r$ & constant in the excursion bound for the simple walk, its analogue for $p_h$ and the comparison factor of the excursion lemma, a distance (later a radius) & Section~\ref{sec:intro}\\
+$\Lambda$, $\sigma$, $\sigma'$ & a finite set of sites, toppling sequences &Section~\ref{sec:prelim}\\
+$\PP$, $\E$, $\PP_\rho$ & probability and expectation for the model; the model on $\T_n$ from Poisson counts of mean $\rho$, used from the finite-volume estimate on & Section~\ref{sec:prelim}\\
+$V_m$, $X_m$ & box $\{-m,\dots,m\}^2$, escapes from it & Section~\ref{sec:prelim}\\
+$n$, $L$, $\T_n$ & torus side, half side when $n=2L+1$ is odd, torus & Section~\ref{sec:prelim}\\
+$B(z,s)$, $\mathrm{dist}(x,y)$, $|\cdot|_\infty$ & sup-norm ball, distance and norm & Section~\ref{sec:prelim}\\
+$T_y$, $T_x^+$ & hitting time, return time & Section~\ref{sec:prelim}\\
+$\Upsilon_h$ & infimum of excursion probabilities & Section~\ref{sec:prelim}\\
+$M_A$, $M_{\rm tor}$, $M_{\rm sq}$ & numbers of topplings: on $A$, on $\T_n$, in $V_L\subset\Z^2$ (the last two in the later sections) & Section~\ref{sec:prelim}\\
+$P^{\lambda,A}$ & model without sleep instructions off $A$ & Section~\ref{sec:prelim}\\
+$\mu$, $\psi$, $G$, $\Geom(q)$ & settling fraction, entropy function, geometric variable and law & Section~\ref{sec:prelim}\\
+$\cE_h$, $f$, $u$, $g$ & energy, functions on $\T_n$ & proof of Lemma~\ref{lem:exc}\\
+$a$, $b$ & exponents & Proposition~\ref{prop:torus}\\
+$\eta$, $\mathbf 1_A$, $A_{\rm fin}$ & initial configuration, indicator of $A$, final occupied set & Lemma~\ref{lem:count}\\
+$\cC_j$, $A_j$, $J$, $v$, $D_j$ & dormitory hierarchy and its parameters & Section~\ref{sec:fin}\\
+$\cL(C,j)$, $\cH(C)$, $\alpha_j$, $\mathcal P(j)$ & loop and step counts, exponents, induction hypothesis & Section~\ref{sec:fin}\\
+$\kappa$, $\alpha_0$, $\beta$ & final exponent, initial exponent, fraction $5/6$ & Proposition~\ref{prop:afg}\\
+$\omega$, $D_0$ & $\log((1+2\lambda)/(2\lambda))$, base diameter & proof of Proposition~\ref{prop:torus}\\
+$S$, $P_x$, $E_x$, $C_h$ & walk with law $p_h$, its law and expectation, local constant & Section~\ref{sec:idla}\\
+$R$, $\varepsilon_0$, $R_0$ & radius, excess density, minimal radius & Lemma~\ref{lem:pen}\\
+$\theta$, $N_j$, $w_j$, $s_j$, $j_*$, $\underline s$ & stage parameters, smallest occupied level & proof of Lemma~\ref{lem:pen}\\
+$Q_k$, $\partial V_L$, $\partial^+Q_k$ & nested squares, boundary, exterior boundaries & Section~\ref{sec:transfer}\\
+$\gamma$, $\ell$, $\varepsilon$, $\delta$, $X$, $F$ & parameters, escapes, forbidden set & proof of Proposition~\ref{prop:acc}\\
+$\tau$ & exit time from $V_L$ & Lemma~\ref{lem:sq}\\
+$\mathcal G$ & event of Proposition~\ref{prop:acc} & proof of Proposition~\ref{prop:transfer}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{AFG} A.~Asselah, N.~Forien and A.~Gaudilli\`ere, The critical density for activated random walks is always
+less than 1, \emph{Ann.\ Probab.} \textbf{52} (2024), no.~5, 1607--1649. \doi{10.1214/23-AOP1674}; \arxiv{2210.04779}
+\bibitem{FG} N.~Forien and A.~Gaudilli\`ere, Active phase for activated random walks on the lattice in all dimensions,
+\emph{Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.} \textbf{60} (2024), no.~2, 1188--1214.
+\doi{10.1214/22-AIHP1341}; \arxiv{2203.02476}
+\bibitem{Hu} Y.~Hu, Active phase for activated random walk on $\Z^2$, preprint, 2022. \arxiv{2203.14406}
+\bibitem{JLS} D.~Jerison, L.~Levine and S.~Sheffield, Logarithmic fluctuations for internal DLA, \emph{J.\ Amer.\ Math.\
+Soc.} \textbf{25} (2012), 271--301. \doi{10.1090/S0894-0347-2011-00716-9}
+\bibitem{KM} H.~Kaufman and J.~Meisel, Asymptotic behavior of the critical density of activated random walk, preprint,
+2025. \arxiv{2512.00720}
+\bibitem{LP} R.~Lyons and Y.~Peres, \emph{Probability on Trees and Networks}, Cambridge University Press, 2016.
+\bibitem{Rolla} L.~T.~Rolla, Activated random walks on $\Z^d$, \emph{Probab.\ Surv.} \textbf{17} (2020), 478--544.
+\doi{10.1214/19-PS339}; \arxiv{1906.05037}
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}
+\end{thebibliography}
+\end{document}
